@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
-  "version": 2,
+  "version": 4,
   "final_space": true,
   "console_title_template": "{{ .Folder }}",
   "blocks": [
@@ -30,7 +30,7 @@
           "powerline_symbol": "\ue0b0",
           "foreground": "p:black",
           "background": "p:lightorange",
-          "template": "{{ if .SSHSession }}\ueba9 {{ end }}{{ .UserName }} ",
+          "template": "{{ if .SSHSession }}\ueba9 {{ .HostName }} {{ end }}{{ .UserName }} ",
           "properties": {
             "display_default": false
           }
@@ -74,9 +74,12 @@
           "trailing_diamond": "\ue0b0</>",
           "foreground": "p:white",
           "background": "p:orange",
-          "template": " \uea83 {{ path .Path .Location }} ",
+          "template": "{{ if and (eq .Env.TERM \"kmscon\") (eq .Env.XDG_VTNR \"1\") }}\u00a0{{ else }} {{ end }}\uea83 {{ path .Path .Location }} ",
           "properties": {
-            "style": "folder"
+            "style": "fish",
+            "display_root": true,
+            "full_length_dirs": 3,
+            "dir_length" : 4
           }
         },
         {
@@ -218,7 +221,7 @@
   "transient_prompt": {
     "foreground": "p:black",
     "background": "transparent",
-    "template": "<p:lightorange,transparent>\ue0b6</><,p:lightorange> {{ .Folder }} </><p:lightorange,transparent>\ue0b0</> "
+    "template": "<p:lightorange,transparent>\ue0b6</><,p:lightorange>{{ if and (eq .Env.TERM \"kmscon\") (eq .Env.XDG_VTNR \"1\") }}\u00a0{{ else }} {{ end }}{{ .Folder }} </><p:lightorange,transparent>\ue0b0</> "
   },
   "secondary_prompt": {
     "foreground": "p:blue",
