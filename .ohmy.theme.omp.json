@@ -39,7 +39,8 @@
         },
         {
           "type": "session",
-          "style": "powerline",
+          "style": "{{ if or (.Segments.Contains \"Az\") (.Segments.Contains \"Kubectl\") }}powerline{{ else }}diamond{{ end }}",
+          "trailing_diamond": "\ue0b4",
           "powerline_symbol": "\ue0b0",
           "foreground": "p:black",
           "background": "p:lightorange",
@@ -50,7 +51,8 @@
         },
         {
           "type": "az",
-          "style": "powerline",
+          "style": "{{ if .Segments.Contains \"Kubectl\" }}powerline{{ else }}diamond{{ end }}",
+          "trailing_diamond": "\ue0b4",
           "powerline_symbol": "\ue0b0",
           "foreground": "p:black",
           "background": "#9ec3f0",
@@ -101,6 +103,11 @@
           "powerline_symbol": "\ue0b0",
           "foreground": "p:white",
           "background": "p:darkgreen",
+          "options": {
+            "display_mode": "files",
+            "fetch_context": false,
+            "extensions": ["Dockerfile"]
+          },
           "template": "  "
         },
         {
@@ -234,7 +241,7 @@
   "transient_prompt": {
     "foreground": "p:black",
     "background": "transparent",
-    "template": "<p:lightorange,transparent>\ue0b6</><,p:lightorange>{{ if and (eq .Env.TERM \"kmscon\") (eq .Env.XDG_VTNR \"1\") }}\u00a0{{ else }} {{ end }}{{ .Folder }} </><p:lightorange,transparent>\ue0b0</> "
+    "template": "<p:grey,transparent>\ue0b6</><,p:grey>{{ if and (eq .Env.TERM \"kmscon\") (eq .Env.XDG_VTNR \"1\") }}\u00a0{{ else }} {{ end }}{{ .Folder }} </><#A8A9AE,transparent>\ue0b0</> "
   },
   "secondary_prompt": {
     "foreground": "p:blue",
@@ -250,6 +257,7 @@
     "red": "#D81E5B",
     "white": "#E0DEF4",
     "lightorange": "#F3AE35",
-    "yellow": "#EBCC34"
+    "yellow": "#EBCC34",
+    "grey": "#A8A9AE"
   }
 }
